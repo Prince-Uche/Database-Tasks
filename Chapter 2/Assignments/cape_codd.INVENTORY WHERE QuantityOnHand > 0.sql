@@ -1,0 +1,1 @@
+SELECT * FROM cape_codd.INVENTORY WHERE QuantityOnHand > 0;

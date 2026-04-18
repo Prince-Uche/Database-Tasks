@@ -1,0 +1,1 @@
+SELECT SKU, SKU_Description FROM cape_codd.INVENTORY  WHERE SKU_Description LIKE "%Climb%"; 

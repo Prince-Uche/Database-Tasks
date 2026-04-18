@@ -1,0 +1,1 @@
+SELECT SKU, SKU_Description FROM cape_codd.INVENTORY  WHERE SUBSTRING(SKU_Description, 3, 1) = "d"; 

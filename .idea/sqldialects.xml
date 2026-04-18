@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$USER_HOME$/DBP-e15-SRC-Draft/MySQL Workbench/Schemas/DBP-e15-Cape-Codd-Database/DBP-e15-MySQL-Cape-Codd-Create-Tables.sql" dialect="MySQL" />
+    <file url="file://$USER_HOME$/DBP-e15-SRC-Draft/MySQL Workbench/Schemas/DBP-e15-Cape-Codd-Database/DBP-e15-MySQL-Cape-Codd-Insert-Data.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/Chapter 1/Assignments/e-commerce.sql" dialect="MySQL" />
+  </component>
+</project>

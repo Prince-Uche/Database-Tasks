@@ -1,0 +1,1 @@
+SELECT SKU, SKU_Description, WarehouseID, QuantityOnHand FROM cape_codd.INVENTORY  WHERE QuantityOnHand > 1 AND QuantityOnHand <10; 
