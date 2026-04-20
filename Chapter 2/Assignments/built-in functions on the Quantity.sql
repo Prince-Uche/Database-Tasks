@@ -1,0 +1,1 @@
+SELECT COUNT(QuantityOnHand) AS NumberOfProdcts, SUM(QuantityOnHand) AS TotalQuantityOnHand, AVG(QuantityOnHand) AverageOfQuantityOnHand, MIN(QuantityOnHand) As MinimumQuantityOnHand, MAX(QuantityOnHand) As MaximumQuantityOnHand FROM cape_codd.INVENTORY;

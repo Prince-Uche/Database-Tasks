@@ -1,0 +1,2 @@
+-- COUNT Returns the total number of rows in a table, including duplicates and NULL values.
+-- SUM will return the sum of the expression inside of the specified column

@@ -1,0 +1,1 @@
+SELECT WarehouseID, SUM(QuantityOnHand) AS TotalQuantityOnHand FROM cape_codd.INVENTORY GROUP BY WarehouseID ORDER BY TotalQuantityOnHand DESC; 
