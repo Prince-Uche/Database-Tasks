@@ -1,0 +1,1 @@
+SELECT AVG(TotalAmount) AS AvgAmount FROM INVOICE;

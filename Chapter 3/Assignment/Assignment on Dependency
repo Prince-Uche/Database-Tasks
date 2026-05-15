@@ -1,0 +1,204 @@
+(3.58)
+STAFF_MEETING(EmployeeName, ProjectName, Date)
+
+Given the assumptions:
+
+    A project meets at most once per day.
+
+    Only one employee represents a given project.
+
+    Employees can be assigned to multiple projects.
+
+From this:
+
+    (ProjectName, Date) → EmployeeName  
+    Because each project has only one representative per meeting, knowing the project and date uniquely determines the employee.
+
+    EmployeeName, Date → ProjectName  
+    Because an employee represents only one project at a meeting on a given date, knowing the employee and date uniquely determines the project.
+
+So the key dependencies are:
+
+    (ProjectName, Date) → EmployeeName
+
+    (EmployeeName, Date) → ProjectName
+
+
+
+B. BCNF Decomposition
+
+BCNF requires that for every non-trivial functional dependency X→Y, X must be a superkey.
+
+    Candidate keys in the original table:
+
+        (ProjectName, Date)
+
+        (EmployeeName, Date)
+
+Both are candidate keys.
+
+
+    To achieve BCNF, we split into two tables:
+
+PROJECT_MEETING(ProjectName, Date, EmployeeName)
+
+    Primary Key: (ProjectName, Date)
+
+    Candidate Key: (EmployeeName, Date) also works here.
+
+    Foreign Keys: ProjectName references PROJECT(ProjectName), EmployeeName references EMPLOYEE(EmployeeName).
+
+
+
+EMPLOYEE_PROJECT(EmployeeName, ProjectName)
+
+    Primary Key: (EmployeeName, ProjectName)
+
+    This captures the assignment of employees to projects.
+
+    Foreign Keys: EmployeeName references EMPLOYEE(EmployeeName), ProjectName
+ references PROJECT(ProjectName).
+
+Referential Integrity Constraints:
+
+    Every ProjectName in PROJECT_MEETING must exist in PROJECT.
+
+    Every EmployeeName in PROJECT_MEETING must exist in EMPLOYEE.
+
+    Every (EmployeeName, ProjectName) in EMPLOYEE_PROJECT must be valid according to EMPLOYEE and PROJECT tables.
+
+
+C. Improvement Analysis
+
+Advantages:
+
+    Eliminates redundancy: No repeated storage of the same employee-project relationship across multiple meeting dates.
+
+    Prevents anomalies:
+
+        Insertion anomaly: Can record employee-project assignments without needing a meeting date.
+
+        Deletion anomaly: Deleting a meeting record won’t erase the fact that an employee belongs to a project.
+
+        Update anomaly: Changing an employee’s project assignment is centralized in EMPLOYEE_PROJECT.
+
+Disadvantages:
+
+    More tables mean more joins are required to answer queries (e.g., “Which employees attended meetings on a given date?”).
+
+    Slightly more complex schema design and maintenance.
+
+
+(3.59)
+A. Multivalued Dependencies (MVDs)
+
+The table is:
+
+STUDENT(StudentNumber, StudentName, Dorm, RoomType, DormCost, Club, ClubCost, Sibling, Nickname)
+
+From the assumptions:
+
+    Students can have multiple nicknames → StudentNumber →→ Nickname (multivalued dependency).
+
+    Students can have multiple siblings → StudentNumber →→ Sibling (multivalued dependency).
+
+So the MVDs are:
+
+    StudentNumber →→ Nickname
+
+    StudentNumber →→ Sibling
+
+
+
+B. Functional Dependencies (FDs)
+
+    StudentNumber → StudentName, Dorm, RoomType, DormCost, Club, ClubCost  
+    (StudentNumber uniquely identifies a student and their dorm/club info).
+
+    (Dorm, RoomType) → DormCost  
+    (Dorm cost depends on dorm and room type).
+
+    Club → ClubCost  
+    (All members of a club pay the same cost).
+
+
+
+
+C. BCNF and 4NF Decomposition
+
+We need to eliminate redundancy and handle both FDs and MVDs.
+1. STUDENT_BASE
+
+STUDENT_BASE(StudentNumber, StudentName, Dorm, RoomType, Club)
+
+    Primary Key: StudentNumber
+
+    Candidate Key: StudentNumber
+
+    Foreign Keys: Dorm references DORM(Dorm), Club references CLUB(Club).
+
+2. DORM_COST
+
+DORM_COST(Dorm, RoomType, DormCost)
+
+    Primary Key: (Dorm, RoomType)
+
+    Candidate Key: (Dorm, RoomType)
+
+    No foreign keys (Dorm and RoomType are independent identifiers).
+
+3. CLUB_COST
+
+CLUB_COST(Club, ClubCost)
+
+    Primary Key: Club
+
+    Candidate Key: Club
+
+4. STUDENT_SIBLING
+
+STUDENT_SIBLING(StudentNumber, Sibling)
+
+    Primary Key: (StudentNumber, Sibling)
+
+    Foreign Key: StudentNumber references STUDENT_BASE(StudentNumber).
+
+5. STUDENT_NICKNAME
+
+STUDENT_NICKNAME(StudentNumber, Nickname)
+
+    Primary Key: (StudentNumber, Nickname)
+
+    Foreign Key: StudentNumber references STUDENT_BASE(StudentNumber).
+
+Referential Integrity Constraints
+
+    STUDENT_BASE.StudentNumber must exist in STUDENT_SIBLING and STUDENT_NICKNAME.
+
+    STUDENT_BASE.Dorm and RoomType must exist in DORM_COST.
+
+    STUDENT_BASE.Club must exist in CLUB_COST.
+
+
+
+Improvement Analysis
+
+Advantages:
+
+    Eliminates redundancy (no repeated dorm cost or club cost across multiple students).
+
+    Prevents anomalies:
+
+        Update anomaly: Changing dorm cost or club cost is centralized.
+
+        Insertion anomaly: Can add new dorm/room types or clubs without needing a student.
+
+        Deletion anomaly: Removing a student doesn’t erase dorm/club cost info.
+
+    Handles multivalued attributes (siblings, nicknames) cleanly in separate tables.
+
+Disadvantages:
+
+    More tables → queries require joins.
+
+    Schema is more complex to manage.
